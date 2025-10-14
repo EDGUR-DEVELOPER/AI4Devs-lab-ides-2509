@@ -18,3 +18,87 @@ model User {
   email String  @unique
   name  String?
 }
+
+// Modelo principal del Candidato
+model Candidate {
+  id          Int      @id @default(autoincrement())
+  firstName   String
+  lastName    String
+  email       String   @unique
+  phone       String?
+  address     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relaciones
+  education   Education[]
+  experience  Experience[]
+  documents   Document[]
+  
+  @@map("candidates")
+}
+
+// Modelo para Educación
+model Education {
+  id              Int      @id @default(autoincrement())
+  institution     String
+  degree          String
+  fieldOfStudy    String?
+  startDate       DateTime?
+  endDate         DateTime?
+  gpa             Float?
+  description     String?
+  candidateId     Int
+  createdAt       DateTime @default(now())
+  
+  // Relación
+  candidate       Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  
+  @@map("education")
+}
+
+// Modelo para Experiencia Laboral
+model Experience {
+  id              Int      @id @default(autoincrement())
+  company         String
+  position        String
+  startDate       DateTime
+  endDate         DateTime?
+  isCurrentJob    Boolean  @default(false)
+  description     String?
+  responsibilities String?
+  candidateId     Int
+  createdAt       DateTime @default(now())
+  
+  // Relación
+  candidate       Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  
+  @@map("experience")
+}
+
+// Modelo para Documentos (CV, etc.)
+model Document {
+  id              Int      @id @default(autoincrement())
+  fileName        String
+  originalName    String
+  filePath        String
+  fileSize        Int
+  mimeType        String
+  documentType    DocumentType @default(CV)
+  candidateId     Int
+  uploadedAt      DateTime @default(now())
+  
+  // Relación
+  candidate       Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  
+  @@map("documents")
+}
+
+// Enum para tipos de documentos
+enum DocumentType {
+  CV
+  COVER_LETTER
+  CERTIFICATE
+  PORTFOLIO
+  OTHER
+}

@@ -1,24 +1,32 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import Dashboard from './pages/Dashboard';
+import AddCandidate from './pages/AddCandidate';
 import './App.css';
+import './styles/dashboard.css';
+import './styles/forms.css';
+import './styles/pages.css';
 
 function App() {
+  const [currentPage, setCurrentPage] = useState('dashboard');
+
+  const navigateTo = (page: string) => {
+    setCurrentPage(page);
+  };
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'dashboard':
+        return <Dashboard onNavigate={navigateTo} />;
+      case 'add-candidate':
+        return <AddCandidate onNavigate={navigateTo} />;
+      default:
+        return <Dashboard onNavigate={navigateTo} />;
+    }
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {renderPage()}
     </div>
   );
 }
